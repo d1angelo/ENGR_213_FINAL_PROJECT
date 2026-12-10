@@ -1,0 +1,214 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+#define ROWS 6
+#define COLS 7
+#define EMPTY ' '
+#define P1 'X'
+#define P2 'O'
+
+/*  
+// 1. Struct/Data Management
+
+// embed 2D array directly in the struct for the grid 
+// declare char for the currrent player either P1 or P2 (defined in header)
+// declare int for # of moves made 
+typedef struct 
+{
+    char grid[ROWS][COLS];
+    char currentPlayer;
+    int movesMade;
+} GameState;
+
+// initializes the struct and returns a single GameState pointer to it
+GameState* createGame() 
+{
+    // malloc memory for new GameState struct "game" which will hold our board
+    // instantiate GameState struct "game" 
+    // assign currentPlayer and movesMade to default values using -> operator
+    GameState* game = (GameState*)malloc(sizeof(GameState));
+    game->currentPlayer = P1;
+    game->movesMade = 0;
+
+    // nested for loop to create empty 6x7 grid and assign it to GameState struct "game" as declared before
+    for (int r = 0; r < ROWS; r++) 
+    {
+        for (int c = 0; c < COLS; c++) 
+        {
+            game->grid[r][c] = EMPTY;
+        }
+    }
+    return game;
+}
+
+// memory cleanup using free() function on GameState struct
+void freeGame(GameState* game) 
+{
+    free(game);
+}
+
+void printBoard(const GameState* game) 
+{
+    // format to make sure each time we print board it is printed cleanly 
+    // label columns, create borders between each column (using | ), and print values from "game" onto the grid using game->grid[r][c]
+    // also format print statements so that the grid has a bottom (use _ or -)
+    printf("\n");
+    for (int r = 0; r < ROWS; r++) 
+    {
+        printf("|");
+        for (int c = 0; c < COLS; c++) 
+        {
+            printf(" %c |", game->grid[r][c]);
+        }
+        printf("\n");
+    }
+    printf("-----------------------------\n");
+    printf("  1   2   3   4   5   6   7  \n\n");
+}
+
+*/
+
+// 2. Move Physics 
+
+bool isValidMove(const GameState* game, int col) 
+{
+    // check if column is valid (between 1-7)
+    // check if the top most postition in given column is empty (column is not full)
+}
+
+void dropPiece(GameState* game, int col) 
+{
+    // iterate thru rows of given column and check if each position is empty until one isnt and drop a piece there
+    // also update GameState struct values (currentPlayer and movesMade) to account for new move
+    
+}
+
+// 3. Referee (Win/Draw Logic)
+
+bool checkWin(const GameState* game) 
+{
+// returns true only if a player has won, false otherwise
+    
+// declare a char for current player from the struct game (game->currentPlayer)
+    
+// check for win horizontal
+// check for win vertical
+// check for win diagonal both ways 
+// ^ all checks return true if a player has 4 of the same symbol in a row
+    
+
+    // nested for loop (horizontal) 
+
+    
+    // neseted for loop (vertical)
+    
+    
+    // nested for loop (diagonal) (bottom-left to top-right)
+
+    
+    // nested for loop (diagonal) (top-left to bottom-right)
+
+
+    // returns false when no win has been detected 
+    return false;
+}
+
+// 4. Game Loop & Menu
+
+void switchTurn(GameState* game) 
+{
+    // if game->currentPlayer == P1 then switch to P2 and vice versa
+    
+}
+
+// print rules to the game
+void printRules() 
+{
+    
+}
+
+// 5. functions needed to actually play game
+void playGame() 
+{
+    // create GameState struct game and assign it to createGame() to get  empty grid
+    // declare int for col and bool for gameOver
+
+    // have while loop for the game and loops until gameOver is True
+    while (!gameOver) 
+    {
+        // print board
+        
+        // get user input
+
+        // check for valid move if not, go back and force player to give one 
+       
+
+        // call dropPiece if is valid move
+
+        // check for win if win, then printBoard and print what player wins
+        // if win set gameOver bool to true so goes back to menu (exits while loop)
+        if () 
+        {
+            
+        }
+        // check for draw by seeing if board is full already and print board and draw message if the board is full (exits loop)
+        else if () 
+        {
+            
+        }
+        // if no win or draw, then you call on switchTurn() to switch players
+        else 
+        {
+            switchTurn(game);
+        }
+    }
+    // free memory on game struct by using free() func after game is already over
+    freeGame(game); 
+}
+// 6. main() function
+int main() 
+{
+    // declare choice int for swicth statement (choice drives menu selection)
+    int choice = 0;
+    // loop while choice isnt int assigned to quit program (3)
+    while (choice != 3) 
+    {
+        // print title of game and menu for user to choose a number and store in choice
+        printf("=======================\n");
+        printf("      CONNECT 4\n");
+        printf("=======================\n");
+        printf("1. Play Game\n");
+        printf("2. Rules\n");
+        printf("3. Quit\n");
+        printf("Enter choice (1-3): ");
+
+        // scanf returns 1 (# of items successfully scanned) when successfully read int
+        if (scanf("%d", &choice) != 1) 
+        {
+            // loop chars until you hit enter key (\n) and reset choice
+            // clears buffer for if you input something other than (1-3)
+            while (getchar() != '\n'); 
+            choice = 0;
+        }
+
+        // make switch statement for the menu
+        // quit, play, or read rules selection
+        switch (choice) {
+            case 1:
+                playGame();
+                break;
+            case 2:
+                printRules();
+                break;
+            case 3:
+                printf("Thanks for playing!\n");
+                break;
+            default:
+                printf("Invalid choice. Please enter 1, 2, or 3.\n\n");
+                break;
+        }
+    }
+    
+    return 0;
+}
