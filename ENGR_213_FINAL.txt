@@ -178,30 +178,56 @@ void printRules()
 void playGame() 
 {
     // create GameState struct game and assign it to createGame() to get  empty grid
+    GameState* game = createGame();
+    if (game == NULL)
+    {
+        printf("Error : Memory allocation failed. \n");
+        return;
+    }
     // declare int for col and bool for gameOver
+    int col =0;
+    bool gameOver = false;
 
     // have while loop for the game and loops until gameOver is True
     while (!gameOver) 
     {
         // print board
+        printBoard(game);
         
         // get user input
+        printf("Player %c's turn. Choose a column (1-%d): ", game->currentPlayer, COLS);
+        if (scanf("%d", &col) != 1) 
+        {
+            while (getchar() != '\n');
+            printf("Invalid input. Please enter a number between 1 and %d.\n", COLS);
+            continue;
+        }
 
         // check for valid move if not, go back and force player to give one 
+        if (!isValidMove(game, col)) 
+        {
+            printf("Invalid move! Column is out of range or full. Try again.\n");
+            continue;
+        }
        
 
         // call dropPiece if is valid move
+        dropPiece(game, col);
 
         // check for win if win, then printBoard and print what player wins
         // if win set gameOver bool to true so goes back to menu (exits while loop)
-        if () 
+        if (checkWin(game)) 
         {
-            
+            printBoard(game);
+            printf("Player %c wins!\n\n", game->currentPlayer);
+            gameOver = true;
         }
         // check for draw by seeing if board is full already and print board and draw message if the board is full (exits loop)
-        else if () 
+        else if (game->movesMade >= ROWS * COLS) 
         {
-            
+            printBoard(game);
+            printf("It's a draw! The board is full.\n\n");
+            gameOver = true;
         }
         // if no win or draw, then you call on switchTurn() to switch players
         else 
