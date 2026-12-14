@@ -1,6 +1,6 @@
 PART 1 : Diangelo Rodriguez
 PART 2 :
 PART 3 : Huiwon Choi
-PART 4 :
+PART 4 : Julie Ramirez L
 PART 5 : Eunrim Yu
 PART 6 : Diangelo Rodriguez
