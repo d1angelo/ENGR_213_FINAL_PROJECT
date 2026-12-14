@@ -71,17 +71,38 @@ void printBoard(const GameState* game)
 
 // 2. Move Physics 
 
-bool isValidMove(const GameState* game, int col) 
+bool isValidMove(const GameState* game, int col)
 {
-    // check if column is valid (between 1-7)
-    // check if the top most postition in given column is empty (column is not full)
+    // The player chooses a column from 1 to 7, but the array starts at index 0.
+    if (col < 1 || col > COLS)
+    {
+        return false;
+    }
+
+    // Check if the top position of the selected column is empty.
+    // If it is empty, the player can still place a piece there.
+    return game->grid[0][col - 1] == EMPTY;
 }
 
-void dropPiece(GameState* game, int col) 
+void dropPiece(GameState* game, int col)
 {
-    // iterate thru rows of given column and check if each position is empty until one isnt and drop a piece there
-    // also update GameState struct values (currentPlayer and movesMade) to account for new move
-    
+    // Convert the column number to the correct array index.
+    int c = col - 1;
+
+    // Start from the bottom and move up until an empty position is found.
+    for (int r = ROWS - 1; r >= 0; r--)
+    {
+        if (game->grid[r][c] == EMPTY)
+        {
+            // Place the current player's piece in the empty position.
+            game->grid[r][c] = game->currentPlayer;
+
+            // Update the total number of moves.
+            game->movesMade++;
+
+            return;
+        }
+    }
 }
 
 
