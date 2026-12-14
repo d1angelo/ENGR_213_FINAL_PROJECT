@@ -15,7 +15,6 @@ Brief Description: We made a Connect 4 game in C using pointers, structs, and me
 #define P1 'X'
 #define P2 'O'
 
-/*  
 // 1. Struct/Data Management
 
 // embed 2D array directly in the struct for the grid 
@@ -76,7 +75,6 @@ void printBoard(const GameState* game)
     printf("  1   2   3   4   5   6   7  \n\n");
 }
 
-*/
 
 // 2. Move Physics 
 
