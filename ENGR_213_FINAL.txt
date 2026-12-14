@@ -173,14 +173,28 @@ bool checkWin(const GameState* game)
 
 void switchTurn(GameState* game) 
 {
-    // if game->currentPlayer == P1 then switch to P2 and vice versa
+  if (game->currentPlayer == P1)
+  {
+      game->currentPlayer = P2;
+  }
+  else
+  {
+      game->currentPlayer = P1;
+  }
     
 }
 
 // print rules to the game
 void printRules() 
 {
-    
+  printf("\n===== Connect 4 Rules =====\n");
+  printf("1. Two player game.\n");
+  printf("2. Players take turns dropping one piece in a column.\n");
+  printf("3. You cannot choose a full column.\n");
+  printf("4. Connect four pieces in a row to win!\n");
+  printf("5. You can win horizontally, vertically, or diagonally.\n");
+  printf("6. If the board is full with no winner, it is a DRAW.\n");
+  printf("===========================\n\n");
 }
 
 // 5. functions needed to actually play game
