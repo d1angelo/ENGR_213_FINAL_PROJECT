@@ -1,3 +1,10 @@
+/*
+ENGR 213 Final Project
+Project Title: Connect 4 Game
+Team Members: Diangelo Rodriguez, Huiwon Choi, Eunrim Yu, Julie Ramirez Lumbreras, Eduarda Salton
+Date: 12/14/2026
+Brief Description: We made a Connect 4 game in C using pointers, structs, and menu-driven interface.
+*/
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -28,6 +35,8 @@ GameState* createGame()
     // instantiate GameState struct "game" 
     // assign currentPlayer and movesMade to default values using -> operator
     GameState* game = (GameState*)malloc(sizeof(GameState));
+    if (game == NULL)
+        return NULL;
     game->currentPlayer = P1;
     game->movesMade = 0;
 
